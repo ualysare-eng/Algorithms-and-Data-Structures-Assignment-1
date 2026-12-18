@@ -1,0 +1,164 @@
+    1
+    #include <bits/stdc++.h>
+    using namespace std;
+
+    int SumInBase(long long n, int b) {
+        if (n == 0){
+            return 0;
+        }
+        return n % b + SumInBase(n / b, b);
+    }
+
+    int main() {
+        int x;
+        int v;
+        cin >> x >> v;
+        cout << SumInBase(x,v) << endl;
+        
+
+    }
+2
+#include <iostream>
+using namespace std;
+
+int FindMax(int a, int x) {
+    int v;
+    cin >> v;
+    if (a == x - 1){
+        return v;
+    }
+    int result = FindMax(a + 1, x);
+    if (v > result){
+        return v;
+    }
+    return result;
+}
+
+int main() {
+    int x;
+    cin >> x;
+    cout << FindMax(0, x) << endl;
+}
+3
+#include <iostream>
+using namespace std;
+
+int calls;
+
+int First(int a, int n, int m) {
+    calls++;
+    if (n == 0){
+        return 1 % m;
+    }
+    return a * First(a, n - 1, m) % m;
+}
+
+int Second(int a, int n, int m) {
+    calls++;
+    if (n == 0){
+        return 1 % m;
+    }
+    int h = Second(a, n / 2, m);
+    if (n % 2 == 0){
+        return h * h % m;
+    }
+    return h * h % m * a % m;
+}
+
+int main() {
+    int a, n, m;
+    cin >> a >> n >> m;
+
+    calls = 0;
+    cout << First(a, n, m) << "("<< calls << ")" << endl;
+
+    calls = 0;
+    cout << Second(a, n, m) << "(" << calls << ")" << endl;
+}
+4
+#include <iostream>
+using namespace std;
+
+int calls;
+int p, q;
+
+int G(int n) {
+    calls++;
+    if (n == 0){
+        return p;
+    }
+    if (n == 1){
+        return q;
+    }
+    return G(n - 1) + G(n - 2);
+}
+
+int main() {
+    int n;
+    cin >> p >> q >> n;
+    calls = 0;
+    cout << G(n) << " (calls: " << calls << ")";
+}
+6
+#include <iostream>
+using namespace std;
+
+int moves = 0;
+
+void ToHonnoi(int n, char f, char t, char v) {
+    if (n == 0){
+        return;
+    }
+    ToHonnoi(n - 1, f, v, t);
+    cout << "disk " << n << ": " << f << " -> " << t << endl;
+    moves++;
+    ToHonnoi(n - 1, v, t, f);
+}
+
+int main() {
+    int n;
+    cin >> n;
+    ToHonnoi(n, 'A', 'C', 'B');
+    cout << moves;
+}
+7
+#include <iostream>
+using namespace std;
+
+int chosen[30];
+int calls = 0;
+
+int count(int n, int k) {
+    if (k == 0) return 1;
+    if (n < k) return 0;
+    return count(n - 1, k - 1) + count(n - 1, k);
+}
+
+void printSet(int i, int size) {
+    if (i == size) return;
+    if (i > 0) cout << ",";
+    cout << chosen[i];
+    printSet(i + 1, size);
+}
+
+void gen(int x, int n, int k, int size) {
+    calls++;
+    if (size == k) {
+        cout << " {";
+        printSet(0, size);
+        cout << "}";
+        return;
+    }
+    if (x > n) return;
+    chosen[size] = x;
+    gen(x + 1, n, k, size + 1);
+    gen(x + 1, n, k, size);
+}
+
+int main() {
+    int n, k;
+    cin >> n >> k;
+    cout << count(n, k) << " subsets:";
+    gen(1, n, k, 0);
+    cout << endl << "calls: " << calls << endl;
+}
